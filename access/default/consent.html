@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout-engine}">
+<head>
+  <title th:text="#{pages.consent.title}"></title>
+</head>
+
+<body id="page-consent">
+<th:block layout:fragment="page-heading">
+  <h1 th:text="#{consent.header(${clientName})}">_Title of the page</h1>
+</th:block>
+
+<th:block layout:fragment="content">
+  <div class="row">
+    <div class="col-12">
+      <div class="consent-top">
+        <img id="consent-client-logo" class="consent-client-logo" th:if="${logoUri != null}" th:src="${logoUri}"
+             th:alt="#{consent.logo.alt(${clientName})}" referrerpolicy="no-referrer" style="max-height: 4rem; max-width: 12rem;"/>
+        <p class="salutation" th:text="#{consent.salutation(${user.attributes['firstName']})}" th:if="${user.attributes['firstName']}">Dear user,</p>
+        <p id="consent-intro" class="consent-intro" th:text="#{consent.intro(${clientName})}">Please provide consent for client X</p>
+      </div>
+
+      <div class="consent-main">
+        <p th:text="#{consent.scopes}" th:if="${requestedScopes}">Required scopes</p>
+        <ul th:if="${requestedScopeMap}">
+          <li th:remove="all">Full scope</li>
+          <li th:each="scope : ${requestedScopeMap}">
+            <p th:text="${scope.value}">Description</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="consent-client-info" th:if="${clientUri != null or policyUri != null or tosUri != null}">
+        <ul class="consent-client-links list-inline">
+          <li class="list-inline-item" th:if="${clientUri != null}">
+            <a id="consent-client-uri" th:href="${clientUri}" th:text="#{consent.clientUri(${clientName})}" target="_blank"
+               rel="noopener noreferrer">About the client</a>
+          </li>
+          <li class="list-inline-item" th:if="${policyUri != null}">
+            <a id="consent-policy-uri" th:href="${policyUri}" th:text="#{consent.policyUri}" target="_blank"
+               rel="noopener noreferrer">Privacy policy</a>
+          </li>
+          <li class="list-inline-item" th:if="${tosUri != null}">
+            <a id="consent-tos-uri" th:href="${tosUri}" th:text="#{consent.tosUri}" target="_blank"
+               rel="noopener noreferrer">Terms of service</a>
+          </li>
+        </ul>
+      </div>
+
+      <form method="post" class="consent-form" action="authorization-complete.html" th:action="@{/consent}" id="consent-form">
+        <div class="consent-continue">
+          <button id="submit-btn" th:text="#{consent.submit}" class="btn btn-primary"/>
+          <button id="deny-btn" name="deny" value="true" th:text="#{consent.deny}" class="btn btn-secondary"/>
+        </div>
+      </form>
+    </div>
+  </div>
+</th:block>
+</body>
+</html>

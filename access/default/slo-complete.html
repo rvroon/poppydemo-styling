@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout-engine}">
+<head>
+  <title th:text="#{pages.saml-idp.complete}">
+    _Title</title>
+</head>
+
+<body id="page-saml-idp-slo-complete">
+
+<th:block layout:fragment="page-heading">
+  <h1 th:text="#{pages.saml-idp.complete.header}">_Title</h1>
+</th:block>
+
+<th:block layout:fragment="content">
+  <th:block th:unless="${#strings.isEmpty(postSamlSloUrl)}">
+    <div class="row">
+      <div class="col-12">
+        <p th:utext="#{pages.saml-idp.complete.postSamlRedirect(${postSamlSloUrl})}">_Click to redirect now</p>
+      </div>
+    </div>
+    <script th:inline="javascript">
+      /*<![CDATA[*/
+      window.onload = function () {
+        window.location.href = /*[[${postSamlSloUrl}]]*/'';
+      }
+      /*]]>*/
+    </script>
+  </th:block>
+</th:block>
+
+</body>
+</html>

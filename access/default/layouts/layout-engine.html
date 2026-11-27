@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!--
+  Poppy Demo Shop house style.
+  All static assets (CSS, fonts) are loaded from the shop at https://www.poppydemo.shop,
+  because the engine cannot host static files for this theme.
+-->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      th:lang-xmllang="${#locale.language}">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex, nofollow"/>
+  <meta name="theme-color" content="#000000"/>
+  <title layout:title-pattern="$CONTENT_TITLE &mdash; $LAYOUT_TITLE" th:text="#{application.title}"></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin"/>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&amp;family=Inter:wght@400;500;600;700&amp;display=swap"/>
+  <link rel="stylesheet" th:href="'https://www.poppydemo.shop/access/poppy-engine.css?v=' + #{application.version}"
+        href="https://www.poppydemo.shop/access/poppy-engine.css"/>
+</head>
+<body>
+<th:block layout:fragment="navbar-top">
+  <div class="demo-banner" role="note">Demo store: no real products, payments, or deliveries</div>
+  <header class="navbar-top site-header">
+    <div class="container nav">
+      <a class="wordmark" href="https://www.poppydemo.shop/" aria-label="Poppy Demo Shop home">
+        Poppy<span>Demo Shop</span>
+      </a>
+    </div>
+  </header>
+</th:block>
+
+<main class="container container-main">
+  <div th:if="${message} or ${remainingAttempts}" class="row">
+    <div class="col-12">
+      <th:block layout:fragment="errorMessage">
+        <div class="alert alert-danger" role="alert">
+          <div class="alert-body">
+            <div class="alert-dismiss">
+              <span th:attr="aria-label=#{application.generic.close}">&times;</span>
+            </div>
+            <span th:if="${message}" th:text="#{${message}}"></span>
+            <span th:if="${remainingAttempts}" th:text="${remainingAttempts}"></span>
+          </div>
+        </div>
+      </th:block>
+    </div>
+  </div>
+
+  <header class="row">
+    <div class="col-12 heading">
+      <h1 layout:fragment="page-heading">Page heading</h1>
+    </div>
+  </header>
+
+  <section class="content">
+    <th:block layout:fragment="content"/>
+  </section>
+</main>
+
+<th:block layout:fragment="navbar-bottom">
+  <footer class="navbar-bottom site-footer">
+    <div class="container container-navbar">
+      <div class="footer-brand" aria-hidden="true">Poppy</div>
+      <div class="legal">
+        <span>Poppy Demo Shop is a demonstration of Personal Agent Protocol. Nothing is sold, charged, or shipped.</span>
+        <a href="https://www.poppydemo.shop/credits">Photo credits</a>
+      </div>
+    </div>
+  </footer>
+</th:block>
+<script th:src="@{/static/js/app.js(v=#{application.version})}"></script>
+<th:block layout:fragment="additions"/>
+</body>
+</html>

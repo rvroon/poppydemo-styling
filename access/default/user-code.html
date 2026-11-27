@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/layout-engine}">
+<head>
+  <title th:text="#{pages.userCode.title}"></title>
+</head>
+
+<body id="page-usercode" th:with="confirmOnly=${userCode != null}">
+<th:block layout:fragment="page-heading">
+  <h1 th:if="${confirmOnly}" th:text="#{userCode.header.confirm}">_Title of the page</h1>
+  <h1 th:if="${!confirmOnly}" th:text="#{userCode.header.enter}">_Title of the page</h1>
+</th:block>
+
+<th:block layout:fragment="content">
+  <div class="row">
+    <div class="col-12">
+      <p th:text="#{userCode.error.invalidCsrfToken}" class="error-info" th:if="${invalidCsrfToken}"/>
+      <form method="post" id="usercode-form" class="form-simple">
+        <th:block th:if="${confirmOnly}">
+          <p th:text="#{userCode.intro.confirm}"/>
+          <p th:text="${userCode}" class="user-code-display">_Code</p>
+          <input name="user_code" th:value="${userCode}" type="hidden"/>
+        </th:block>
+        <th:block th:if="${!confirmOnly}">
+          <label for="user-code" th:text="#{userCode.intro.enter}"/>
+          <input required
+                 name="user_code"
+                 id="user-code"
+                 type="text"
+                 autocapitalize="characters"
+                 class="uppercase"
+                 autofocus/>
+        </th:block>
+        <p th:text="#{userCode.error.invalidCode}" class="error-info" th:if="${invalidUserCode}"/>
+        <div>
+          <button th:text="#{consent.submit}" class="btn btn-primary" id="submit-button" disabled/>
+        </div>
+        <script>
+          document.addEventListener('DOMContentLoaded', function() {
+            const userCodeInput = document.getElementById('user-code');
+            const submitButton = document.getElementById('submit-button');
+
+            userCodeInput.addEventListener('input', function() {
+              const userCode = userCodeInput.value;
+              submitButton.disabled = userCode.length !== 8;
+            });
+          });
+        </script>
+        <input type="hidden"
+               th:name="${T(com.onewelcome.common.util.CsrfUtil).CSRF_TOKEN}"
+               th:value="${session[T(com.onewelcome.common.util.CsrfUtil).CSRF_TOKEN]}"/>
+      </form>
+    </div>
+  </div>
+</th:block>
+</body>
+</html>
