@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <!--
   Poppy Demo Shop house style.
-  All static assets (CSS, fonts) are loaded from the shop at https://www.poppydemo.shop,
-  because the engine cannot host static files for this theme.
+  The stylesheet is inlined below because the engine cannot host static files and the shop's
+  firewall blocked cross-site requests for it. Fonts are loaded from Google Fonts.
+  Source of truth for the tokens: src/app/globals.css in the shop repo.
 -->
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org"
@@ -18,8 +19,110 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin"/>
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&amp;family=Inter:wght@400;500;600;700&amp;display=swap"/>
-  <link rel="stylesheet" th:href="'https://www.poppydemo.shop/access/poppy-engine.css?v=' + #{application.version}"
-        href="https://www.poppydemo.shop/access/poppy-engine.css"/>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #ffffff;
+      --surface: #ffffff;
+      --tile: #f1f1ef;
+      --ink: #0a0a0a;
+      --muted: #5f5f5c;
+      --line: #deded9;
+      --green: #17603a;
+      --green-bg: #e7f3ec;
+      --red: #a11d12;
+      --red-bg: #fbeae7;
+      --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+      --sans: "Inter", ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+      --gutter: clamp(16px, 3vw, 40px);
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font: 15px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-underline-offset: 3px; }
+    img { display: block; max-width: 100%; }
+    p { margin: 0 0 16px; }
+    ul { margin: 0 0 16px; padding-left: 1.2em; }
+    h1, h2, h3 { font-family: var(--display); font-stretch: 68%; font-weight: 800; line-height: 0.95; margin: 0; text-transform: uppercase; letter-spacing: 0; }
+    h1 { font-size: clamp(2.4rem, 7vw, 3.8rem); }
+    button, input, select { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+    /* Layout grid helpers used by the templates */
+    .container { width: 100%; max-width: 1560px; margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+    .row { display: block; }
+    .col-12 { width: 100%; }
+
+    /* Demo banner, header */
+    .demo-banner { background: var(--ink); color: #fff; padding: 7px 16px; text-align: center; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; }
+    .site-header { background: #fff; border-bottom: 1px solid var(--line); }
+    .nav { padding-top: 16px; padding-bottom: 16px; display: flex; justify-content: center; }
+    .wordmark { display: inline-flex; align-items: baseline; gap: 8px; font-family: var(--display); font-stretch: 62%; font-size: 2rem; font-weight: 900; line-height: 1; letter-spacing: 0.01em; text-decoration: none; text-transform: uppercase; white-space: nowrap; }
+    .wordmark span { font-family: var(--sans); font-stretch: normal; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.14em; }
+
+    /* Main content, centred narrow column */
+    .container-main { flex: 1; max-width: 640px; padding-top: 56px; padding-bottom: 88px; }
+    .heading { margin-bottom: 28px; }
+    .content { display: block; }
+    .content p:last-child { margin-bottom: 0; }
+    .content a:not(.btn) { font-weight: 600; }
+    .salutation { font-weight: 600; }
+    .consent-intro { color: var(--muted); font-size: 1.05rem; }
+    .consent-client-logo { margin-bottom: 20px; }
+    .consent-main { margin: 24px 0; border-top: 1px solid var(--ink); }
+    .consent-main > p { padding-top: 16px; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+    .consent-main ul { list-style: none; padding: 0; margin: 0; }
+    .consent-main li { border-top: 1px solid var(--line); padding: 12px 0; }
+    .consent-main li:last-child { border-bottom: 1px solid var(--line); }
+    .consent-main li p { margin: 0; }
+    .consent-client-info { margin-bottom: 24px; font-size: 0.82rem; }
+    .list-inline { list-style: none; padding: 0; margin: 0; display: flex; gap: 18px; flex-wrap: wrap; }
+    .consent-continue { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .cancel-link { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .hidden-frame { display: none; }
+    .uppercase { text-transform: uppercase; letter-spacing: 0.12em; }
+
+    /* Forms */
+    .form-simple { display: grid; gap: 16px; }
+    .form-simple p { margin: 0; }
+    label { display: block; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px; }
+    input[type="text"], input[type="password"], input[type="email"], input[type="search"] { width: 100%; border: 1px solid var(--ink); border-radius: 0; background: var(--surface); padding: 12px; }
+    .error-info { background: var(--red-bg); color: var(--red); padding: 12px 14px; font-weight: 500; }
+
+    /* Buttons */
+    .btn { display: inline-block; border: 1px solid var(--ink); background: var(--ink); color: #fff; padding: 15px 26px; border-radius: 0; text-decoration: none; text-align: center; cursor: pointer; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; transition: background 0.15s ease, color 0.15s ease; }
+    .btn:hover:not(:disabled) { background: #fff; color: var(--ink); }
+    .btn-secondary { background: transparent; color: var(--ink); }
+    .btn-secondary:hover:not(:disabled) { background: var(--ink); color: #fff; }
+    .btn:disabled { background: var(--tile); border-color: var(--line); color: #8c8c88; cursor: not-allowed; }
+
+    /* Alerts */
+    .alert { padding: 12px 14px; margin-bottom: 22px; font-weight: 500; }
+    .alert-danger { background: var(--red-bg); color: var(--red); }
+    .alert-success { background: var(--green-bg); color: var(--green); }
+    .alert-body { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: 12px; }
+    .alert-dismiss { cursor: pointer; font-size: 1.2rem; line-height: 1; }
+
+    /* Footer */
+    .site-footer { background: var(--ink); color: #b9b9b5; font-size: 0.82rem; padding: 48px 0; }
+    .footer-brand { color: #fff; font-family: var(--display); font-stretch: 62%; font-size: clamp(3.4rem, 12vw, 9rem); font-weight: 900; line-height: 0.85; text-transform: uppercase; margin-bottom: 14px; }
+    .legal { display: grid; gap: 6px; }
+    .legal a { color: #fff; }
+
+    @media (max-width: 680px) {
+      .demo-banner { font-size: 0.62rem; letter-spacing: 0.05em; padding: 7px 8px; }
+      .nav { padding-top: 12px; padding-bottom: 12px; }
+      .wordmark { font-size: 1.65rem; }
+      .wordmark span { display: none; }
+      .container-main { padding-top: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .btn { transition: none; }
+    }
+
+    .user-code-display { font-family: var(--display); font-stretch: 66%; font-size: clamp(3rem, 12vw, 5rem); font-weight: 900; line-height: 1; letter-spacing: 0.08em; }
+  </style>
 </head>
 <body>
 <th:block layout:fragment="navbar-top">
